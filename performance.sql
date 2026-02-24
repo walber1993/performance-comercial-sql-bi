@@ -1,0 +1,11 @@
+SELECT
+    COUNT(DISTINCT o.order_id) AS total_pedidos,
+    ROUND(SUM(i.price + i.freight_value), 2) AS receita_total,
+    ROUND(
+        SUM(i.price + i.freight_value) /
+        COUNT(DISTINCT O.order_id), 2
+    ) AS ticket_medio
+FROM tb_orders o 
+JOIN tb_order_items i 
+    ON o.order_id = i.order_id
+WHERE o.order_status = 'delivered'
